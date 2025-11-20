@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYC - Kill Your Calories | AI Fitness Planner</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Landing Page -->
+  <div id="landingPage">
+    <div class="hero">
+      <div class="container">
+        <h1 class="hero-title">KYC - Kill Your Calories</h1>
+        <p class="hero-subtitle">AI-Powered Fitness Planning for Your Perfect Body</p>
+        
+        <div class="ai-bots">
+          <div class="bot-card">
+            <div class="bot-icon">🍎</div>
+            <h3 class="bot-title">Diet AI</h3>
+            <p class="bot-desc">Personalized meal plans based on your goals &amp; allergies</p>
+          </div>
+          <div class="bot-card">
+            <div class="bot-icon">💪</div>
+            <h3 class="bot-title">Workout AI</h3>
+            <p class="bot-desc">Custom 7-day workout routines for maximum results</p>
+          </div>
+          <div class="bot-card">
+            <div class="bot-icon">📊</div>
+            <h3 class="bot-title">Analytics AI</h3>
+            <p class="bot-desc">Track progress with detailed insights &amp; charts</p>
+          </div>
+          <div class="bot-card">
+            <div class="bot-icon">💰</div>
+            <h3 class="bot-title">Cost AI</h3>
+            <p class="bot-desc">Optimize nutrition within your budget</p>
+          </div>
+        </div>
+        
+        <button class="cta-button" onclick="startWizard()">Start My Fitness Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wizard -->
+  <div id="wizardPage" class="hidden">
+    <div class="wizard">
+      <div class="wizard-header">
+        <h2 class="wizard-title">Let's Build Your Plan</h2>
+        <p>Step <span id="currentStep">1</span> of 8</p>
+        <div class="wizard-progress">
+          <div class="progress-dot active" data-step="1"></div>
+          <div class="progress-dot" data-step="2"></div>
+          <div class="progress-dot" data-step="3"></div>
+          <div class="progress-dot" data-step="4"></div>
+          <div class="progress-dot" data-step="5"></div>
+          <div class="progress-dot" data-step="6"></div>
+          <div class="progress-dot" data-step="7"></div>
+          <div class="progress-dot" data-step="8"></div>
+        </div>
+      </div>
+
+      <!-- Step 1: Basic Details -->
+      <div id="step1" class="wizard-step">
+        <h3 class="step-title">Basic Details</h3>
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" id="userName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Age</label>
+          <input type="number" class="form-input" id="userAge" placeholder="Enter your age">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="gender" value="male">
+              <span>Male</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="female">
+              <span>Female</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="gender" value="other">
+              <span>Other</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Height (cm)</label>
+          <input type="number" class="form-input" id="userHeight" placeholder="Enter height in cm">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Weight (kg)</label>
+          <input type="number" class="form-input" id="userWeight" placeholder="Enter weight in kg">
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Fitness Goals -->
+      <div id="step2" class="wizard-step hidden">
+        <h3 class="step-title">Fitness Goals</h3>
+        <p class="form-label">Select your fitness goals (multiple allowed)</p>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" name="goals" value="lose_weight">
+            <span>Lose Weight</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="goals" value="gain_weight">
+            <span>Gain Weight</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="goals" value="build_muscle">
+            <span>Build Muscle</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="goals" value="maintain">
+            <span>Maintain Weight</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="goals" value="improve_stamina">
+            <span>Improve Stamina</span>
+          </label>
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Activity Level -->
+      <div id="step3" class="wizard-step hidden">
+        <h3 class="step-title">Activity Level</h3>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="activity" value="sedentary">
+            <span>
+              <strong>Sedentary</strong><br>
+              <small>Little or no exercise</small>
+            </span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="activity" value="light">
+            <span>
+              <strong>Light</strong><br>
+              <small>Exercise 1-3 days/week</small>
+            </span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="activity" value="moderate">
+            <span>
+              <strong>Moderate</strong><br>
+              <small>Exercise 3-5 days/week</small>
+            </span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="activity" value="very_active">
+            <span>
+              <strong>Very Active</strong><br>
+              <small>Exercise 6-7 days/week</small>
+            </span>
+          </label>
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Diet Preferences -->
+      <div id="step4" class="wizard-step hidden">
+        <h3 class="step-title">Diet Preferences</h3>
+        <div class="form-group">
+          <label class="form-label">Diet Type</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="dietType" value="veg">
+              <span>Vegetarian</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="dietType" value="nonveg">
+              <span>Non-Vegetarian</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="dietType" value="eggetarian">
+              <span>Eggetarian</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Allergies (comma-separated)</label>
+          <input type="text" class="form-input" id="allergies" placeholder="e.g., dairy, soy, peanuts">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Foods to Avoid (optional)</label>
+          <textarea class="form-textarea" id="avoidFoods" placeholder="Any specific foods you want to avoid"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Cuisines</label>
+          <input type="text" class="form-input" id="cuisines" placeholder="e.g., Indian, Mediterranean, Asian">
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Hereditary Conditions -->
+      <div id="step5" class="wizard-step hidden">
+        <h3 class="step-title">Hereditary Conditions</h3>
+        <p class="form-label">Select any hereditary conditions (optional)</p>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" name="conditions" value="diabetes">
+            <span>Diabetes</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="conditions" value="thyroid">
+            <span>Thyroid</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="conditions" value="hypertension">
+            <span>Hypertension</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="conditions" value="heart">
+            <span>Heart Disease</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="conditions" value="pcos">
+            <span>PCOS</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="conditions" value="obesity">
+            <span>Obesity</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="conditions" value="none">
+            <span>None</span>
+          </label>
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 6: Current Health -->
+      <div id="step6" class="wizard-step hidden">
+        <h3 class="step-title">Current Health</h3>
+        <div class="form-group">
+          <label class="form-label">Any injuries or limitations?</label>
+          <textarea class="form-textarea" id="injuries" placeholder="Describe any injuries or physical limitations"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sleep Quality</label>
+          <select class="form-select" id="sleepQuality">
+            <option value="">Select sleep quality</option>
+            <option value="excellent">Excellent (7-9 hours)</option>
+            <option value="good">Good (6-7 hours)</option>
+            <option value="fair">Fair (5-6 hours)</option>
+            <option value="poor">Poor (&lt;5 hours)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stress Level</label>
+          <select class="form-select" id="stressLevel">
+            <option value="">Select stress level</option>
+            <option value="low">Low</option>
+            <option value="moderate">Moderate</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Doctor Restrictions</label>
+          <textarea class="form-textarea" id="doctorRestrictions" placeholder="Any dietary or exercise restrictions from your doctor"></textarea>
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 7: Workout Accessibility -->
+      <div id="step7" class="wizard-step hidden">
+        <h3 class="step-title">Workout Accessibility</h3>
+        <div class="form-group">
+          <label class="form-label">Workout Location</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="location" value="home">
+              <span>Home</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="location" value="gym">
+              <span>Gym</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="location" value="both">
+              <span>Both</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Available Equipment</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="equipment" value="dumbbells">
+              <span>Dumbbells</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="equipment" value="barbell">
+              <span>Barbell</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="equipment" value="resistance_bands">
+              <span>Resistance Bands</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="equipment" value="pull_up_bar">
+              <span>Pull-up Bar</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="equipment" value="none">
+              <span>None (Bodyweight)</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time Available Per Day</label>
+          <select class="form-select" id="timeAvailable">
+            <option value="">Select time</option>
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">60 minutes</option>
+            <option value="90">90 minutes</option>
+          </select>
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 8: Budget -->
+      <div id="step8" class="wizard-step hidden">
+        <h3 class="step-title">Daily Budget</h3>
+        <div class="budget-slider">
+          <div class="budget-value">₹<span id="budgetValue">300</span></div>
+          <input type="range" id="budgetSlider" min="150" max="500" value="300" step="10">
+          <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--color-text-secondary);">
+            <span>₹150</span>
+            <span>₹500</span>
+          </div>
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="submitWizard()">Generate My Plan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Processing -->
+  <div id="processingPage" class="hidden">
+    <div class="ai-processing">
+      <h2 class="processing-title">AI is Creating Your Plan...</h2>
+      <div class="bot-processing">
+        <div class="processing-bot" id="bot1">
+          <div class="bot-status-icon">🍎</div>
+          <div class="bot-info">
+            <div class="bot-name">Diet AI</div>
+            <div class="bot-status">Analyzing your nutritional needs...</div>
+          </div>
+        </div>
+        <div class="processing-bot" id="bot2">
+          <div class="bot-status-icon">💪</div>
+          <div class="bot-info">
+            <div class="bot-name">Workout AI</div>
+            <div class="bot-status">Designing your workout routine...</div>
+          </div>
+        </div>
+        <div class="processing-bot" id="bot3">
+          <div class="bot-status-icon">📊</div>
+          <div class="bot-info">
+            <div class="bot-name">Analytics AI</div>
+            <div class="bot-status">Setting up tracking systems...</div>
+          </div>
+        </div>
+        <div class="processing-bot" id="bot4">
+          <div class="bot-status-icon">💰</div>
+          <div class="bot-info">
+            <div class="bot-name">Cost AI</div>
+            <div class="bot-status">Optimizing your budget...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboardPage" class="hidden">
+    <div class="dashboard">
+      <div class="container">
+        <div class="dashboard-header">
+          <h1 class="dashboard-title">Your Fitness Dashboard</h1>
+          <p class="dashboard-subtitle" id="welcomeMessage">Welcome back!</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('planner')">Planner</button>
+          <button class="tab" onclick="switchTab('analytics')">Analytics</button>
+          <button class="tab" onclick="switchTab('cost')">Cost</button>
+          <button class="tab" onclick="switchTab('profile')">Profile</button>
+        </div>
+
+        <!-- Planner Tab -->
+        <div id="plannerTab" class="tab-content active">
+          <!-- Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-label">BMI</div>
+              <div class="metric-value" id="bmiValue">-</div>
+              <div class="metric-subtitle" id="bmiCategory">-</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Maintenance Calories</div>
+              <div class="metric-value" id="maintenanceCalories">-</div>
+              <div class="metric-subtitle">Daily baseline</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Target Calories</div>
+              <div class="metric-value" id="targetCalories">-</div>
+              <div class="metric-subtitle">Based on goals</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Protein Target</div>
+              <div class="metric-value" id="proteinTarget">-</div>
+              <div class="metric-subtitle">Per day</div>
+            </div>
+          </div>
+
+          <!-- Food Suggestions -->
+          <div class="section">
+            <h2 class="section-title">Personalized Food Suggestions</h2>
+            <div class="food-grid" id="foodSuggestions"></div>
+          </div>
+
+          <!-- Workout Plan -->
+          <div class="section">
+            <h2 class="section-title">7-Day Workout Plan</h2>
+            <div class="workout-plan" id="workoutPlan"></div>
+          </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analyticsTab" class="tab-content">
+          <div class="section">
+            <h2 class="section-title">Weight Progress</h2>
+            <div class="chart-container">
+              <canvas id="weightChart"></canvas>
+            </div>
+          </div>
+          <div class="section">
+            <h2 class="section-title">Protein Intake</h2>
+            <div class="chart-container">
+              <canvas id="proteinChart"></canvas>
+            </div>
+          </div>
+          <div class="section">
+            <h2 class="section-title">Budget Tracking</h2>
+            <div class="chart-container">
+              <canvas id="budgetChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cost Tab -->
+        <div id="costTab" class="tab-content">
+          <div class="section">
+            <h2 class="section-title">Budget Breakdown</h2>
+            <div id="costBreakdown"></div>
+          </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profileTab" class="tab-content">
+          <div class="section">
+            <h2 class="section-title">Your Information</h2>
+            <div id="profileInfo"></div>
+          </div>
+          <div class="section">
+            <h2 class="section-title">About KYC</h2>
+            <p>KYC (Kill Your Calories) is your AI-powered fitness companion, designed to help you achieve your health goals through personalized diet plans, workout routines, and budget optimization.</p>
+            <br>
+            <button class="btn btn-primary" onclick="resetApp()">Start Over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot -->
+  <button class="chatbot-toggle" onclick="toggleChatbot()">💬</button>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">AI Assistant</div>
+    <div class="chatbot-messages" id="chatMessages"></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Ask me anything...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
